@@ -183,7 +183,7 @@ jobs:
         with:
           name: spec-html
           path: html
-      # iso.org, LégisQuébec, CanLII, Légifrance, oecd.org, crtc.gc.ca and merriam-webster.com
+      # iso.org, LégisQuébec, CanLII, Légifrance, oecd.org, crtc.gc.ca, Justice Laws and merriam-webster.com
       # answer 403 to automated readers, www.canada.ca resets the connection from
       # GitHub runners, and auditor.on.ca never answers them. Pages always pair these
       # links with an archived copy, which is checked. The Wayback Machine throttles bursts: a 429 answer counts as reachable.
@@ -201,6 +201,7 @@ jobs:
             --exclude '^https://(www\.)?crtc\.gc\.ca/'
             --exclude '^https://www\.canada\.ca/'
             --exclude '^https://(www\.)?auditor\.on\.ca/'
+            --exclude '^https://laws-lois\.justice\.gc\.ca/'
             'html/**/*.html'
           fail: true
   book:
