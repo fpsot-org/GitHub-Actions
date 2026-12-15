@@ -204,6 +204,7 @@ jobs:
             --exclude '^https://laws-lois\.justice\.gc\.ca/'
             --exclude '^https://(www\.)?tbs-sct\.canada\.ca/'
             --exclude '^https://www150\.statcan\.gc\.ca/'
+            --exclude '^https://decisions\.scc-csc\.ca/'
             'html/**/*.html'
           fail: true
   book:
