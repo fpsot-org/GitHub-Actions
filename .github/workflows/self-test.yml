@@ -50,6 +50,14 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: bash tools/prose-lint/test.sh
+  example-tools-test:
+    # The setup-example-tools action installs its hash-pinned lock and exports the "required" flag.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-example-tools
+      - name: The flag reaches later steps
+        run: test "$FPSOT_EXAMPLE_TOOLS" = required
   scripts-test:
     runs-on: ubuntu-24.04
     steps:

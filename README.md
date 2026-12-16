@@ -16,6 +16,12 @@ Call them from a spec repo and pin them to the major tag `@v0`.
 | `site-build.yml` | `tools-ref` (`v0`), `working-directory` (`.`), `builder-image` (pinned) | For the site repo: builds each spec listed in `data/specs.yml` in its own Roq build, in parallel, with its release PDFs. Builds one PDF per language with every spec (`/fpsot-specifications-en.pdf`, `/fr/fpsot-specifications-fr.pdf`) and checks it with veraPDF. Builds the home pages in one more Roq build. Merges them, checks that the site makes no external requests, checks every link offline and uploads the GitHub Pages artifact. The builds run in the website builder image. |
 | `spec-pdf-refresh.yml` | `repo`, `tag` (required), `publish` (false), `writing-ref` | Run by hand (`gh workflow run spec-pdf-refresh.yml -R fpsot-org/GitHub-Actions -f repo=fpsot-spec-x -f tag=v0.1.0`): rebuilds the PDF books of a published release with the current tools and checks them with veraPDF. With `publish=true`, replaces the release's PDF assets and adds a note to its release notes, through the fpsot-ci GitHub App, which then needs Contents: write on that repo. The tag does not change. |
 
+## Actions
+
+| Action | What it does |
+|---|---|
+| `.github/actions/setup-example-tools` | For the `examples` job of a spec repo (`uses: fpsot-org/GitHub-Actions/.github/actions/setup-example-tools@v0`): installs Python 3.14 and LinkML, rdflib, pyshacl and PyYAML from one hash-pinned lock, and sets `FPSOT_EXAMPLE_TOOLS=required`. A repo's `examples/test-examples.sh` then fails, instead of skipping a step, when one of those tools is missing. The lock is regenerated with the `uv` command at the top of `requirements.in`. |
+
 ## Tools
 
 - `tools/cmd/reqcheck`: requirement IDs are defined once per language and every citation exists.
