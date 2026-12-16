@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Set up the example tools
+description: >-
+  Installs LinkML, rdflib, pyshacl and PyYAML from one hash-pinned lock, for the examples job of an
+  FPSOT specification, and sets FPSOT_EXAMPLE_TOOLS=required so that examples/test-examples.sh fails
+  instead of skipping a step when a tool is missing.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: '3.14'
+    - name: Install the pinned tools
+      shell: bash
+      run: python -m pip install --quiet --require-hashes -r "$GITHUB_ACTION_PATH/requirements.txt"
+    - name: Require the tools in the example checks
+      shell: bash
+      run: |
+        linkml-validate --version
+        python -c 'import pyshacl, rdflib, yaml; print("pyshacl", pyshacl.__version__, "rdflib", rdflib.__version__)'
+        echo "FPSOT_EXAMPLE_TOOLS=required" >> "$GITHUB_ENV"

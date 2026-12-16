@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# The tools of the examples job of the FPSOT specifications. Regenerate requirements.txt with:
+#   uv pip compile requirements.in --generate-hashes --python-version 3.14 --python-platform x86_64-manylinux_2_28 --no-header -o requirements.txt
+linkml==1.12.1
+rdflib==7.6.0
+pyshacl==0.40.2
+PyYAML==6.0.4
